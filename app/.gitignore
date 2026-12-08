@@ -1,0 +1,44 @@
+# ============================================================
+# app/ 目录的忽略规则（发布版专用）
+#
+# 上游原始 .gitignore 会忽略 dist/、prompts/、tools/ 等目录，
+# 那是针对「开发者用源码构建」的场景。
+# 但本项目是「发布即用」——dist 是已构建的前端、prompts 是 AI 提示词、
+# tools 是必备脚本，三者都是运行时需要的，必须提交。
+#
+# 所以这里只忽略真正该忽略的：隐私数据和临时产物。
+# ============================================================
+
+# ── 隐私：绝对不进仓库 ──
+.env
+xianyu_state.json
+config.json
+state/
+data/*.sqlite3
+images/
+logs/
+jsonl/
+price_history/
+
+# ── Python 缓存 ──
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# ── 前端依赖（注意：dist/ 是构建产物，要提交，不能忽略）──
+web-ui/node_modules/
+
+# ── 临时 ──
+.pw-tmp/
+tmp*/
+*.tmp
+*.log
+
+# ── 编辑器 ──
+.idea/
+*.iml
+.aider*
+.serena/
+.runtime/
+dist-release/

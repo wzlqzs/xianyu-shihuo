@@ -1,0 +1,54 @@
+# ============================================================
+# 拾货 · 闲鱼选货台  —— Git 忽略规则
+#
+# 核心原则：运行时产生的、含隐私的数据一律不进仓库。
+# 上传前务必确认这几个文件不在 git 里：
+#   app/.env          你的 AI Key、后台密码
+#   app/data/*.sqlite3  抓到的商品、卖家信息
+#   chrome-profile/    闲鱼登录态（相当于账号密码）
+# ============================================================
+
+# ── 隐私与运行时数据 ──
+app/.env
+app/data/*.sqlite3
+app/logs/
+app/images/
+app/jsonl/
+app/state/
+app/config.json
+app/.pw-tmp/
+chrome-profile/
+logs/
+reports/
+data/*.sqlite3
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+pytest-of-*/
+
+# ── 前端依赖（构建产物 dist/ 是提交的，node_modules 不是）──
+app/web-ui/node_modules/
+node_modules/
+
+# ── 离线依赖包（体积大，走 Release 分发，不进仓库）──
+wheels/
+
+# ── 临时文件 ──
+tmp*/
+*.tmp
+*.log
+
+# ── 系统 / 编辑器 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

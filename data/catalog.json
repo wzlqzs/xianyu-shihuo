@@ -1,0 +1,879 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-08",
+  "notes": "27 个货单型号的闲鱼搜索策略。must_match 语义为全部命中；must_exclude 命中任一即排除；extra_match 为等价代号（命中即算命中）。修改后请跑 python tools/check_catalog.py 自检。",
+  "categories": {
+    "机身": [
+      "索尼A7M4",
+      "索尼A7M3",
+      "索尼A7C",
+      "索尼ZVE10",
+      "索尼ZVE10二代",
+      "索尼A7S3",
+      "索尼FX3",
+      "索尼FX30",
+      "索尼A6400单",
+      "佳能RP",
+      "佳能R50"
+    ],
+    "镜头": [
+      "腾龙28-75索尼口",
+      "腾龙28-75二代索尼口",
+      "适马28-70F2.8索尼E口",
+      "适马30F1.4索尼口",
+      "索尼16-70F4",
+      "索尼24-70F4",
+      "索尼24-70F2.8 一代",
+      "索尼24-70F2.8 二代",
+      "索尼16-35F2.8 二代"
+    ],
+    "音频": [
+      "艾肯声卡4NANO五代",
+      "莱维特240PRO麦克风"
+    ],
+    "灯光": [
+      "捷宝MARS200BI"
+    ],
+    "采集/图传": [
+      "美乐威4K PRO+USB3.0",
+      "美乐威4K PLUS+双头3.0"
+    ],
+    "运动相机": [
+      "大疆POCKET3",
+      "大疆POCKET4标准版"
+    ]
+  },
+  "items": [
+    {
+      "code": "YX0102016",
+      "name": "索尼A7M4",
+      "category": "机身",
+      "search_terms": [
+        "A7M4",
+        "A7 IV",
+        "ILCE-7M4",
+        "a7m4 单机身",
+        "索尼A7M4"
+      ],
+      "must_match": [
+        "A7",
+        "M4"
+      ],
+      "must_exclude": [
+        "A7R4",
+        "A7RM4",
+        "A7S3",
+        "A7M3",
+        "A7C",
+        "A9"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "ILCE7M4"
+      ],
+      "variant_note": "「A7 IV」与「A7R IV」只差一个 R，后者是 6100 万高像素机、价差一大截。入库前务必确认不是 A7R4。",
+      "price_tier_note": "单机身与套机（带 28-70 或 24-70 套头）价差 2000+，标题写「套机」要减掉镜头价值。"
+    },
+    {
+      "code": "YX0102017",
+      "name": "索尼A7M3",
+      "category": "机身",
+      "search_terms": [
+        "A7M3",
+        "A7 III",
+        "ILCE-7M3",
+        "a7m3 单机身",
+        "索尼A7M3"
+      ],
+      "must_match": [
+        "A7",
+        "M3"
+      ],
+      "must_exclude": [
+        "A7R3",
+        "A7RM3",
+        "A7S3",
+        "A7M4",
+        "A7M2",
+        "A7C"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "ILCE7M3"
+      ],
+      "variant_note": "「A7 III」与「A7R III」一字之差，后者 4240 万像素、价格高一档，必须排除 A7R3。",
+      "price_tier_note": "快门数影响大：5 万内可正常收，10 万以上要压价。"
+    },
+    {
+      "code": "YX0102013",
+      "name": "索尼A7C",
+      "category": "机身",
+      "search_terms": [
+        "A7C",
+        "ILCE-7C",
+        "a7c 单机身",
+        "索尼A7C",
+        "A7C 银色"
+      ],
+      "must_match": [
+        "A7C"
+      ],
+      "must_exclude": [
+        "A7C2",
+        "A7CII",
+        "A7C II",
+        "7CM2",
+        "A7CR",
+        "A7M3",
+        "A7M4"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "ILCE7C"
+      ],
+      "variant_note": "全表最难。A7C / A7C II / A7CR 三台价差极大，但标题常只写「A7C」。二代常写成 A7C2、A7C II、7CM2；A7CR 是 6100 万。A7C 是 A7C2 的子串，纯子串匹配必乱，必须靠完整排除词表。",
+      "price_tier_note": "A7C 一代是 2420 万单卡槽；遇到「A7C 二代/II/2」必须按二代价单独谈。"
+    },
+    {
+      "code": "YX0102030",
+      "name": "索尼ZVE10",
+      "category": "机身",
+      "search_terms": [
+        "ZVE10",
+        "ZV-E10",
+        "ZVE-10",
+        "a5100 升级",
+        "索尼ZVE10"
+      ],
+      "must_match": [
+        "ZVE10"
+      ],
+      "must_exclude": [
+        "ZVE10M2",
+        "ZVE10II",
+        "ZVE10 二代",
+        "RXD"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "ZVE-10"
+      ],
+      "variant_note": "一代和二代都叫 ZVE10，二代常写 ZVE10 II / ZVE10M2。归一化后 ZVE10 是二代型号的子串，必须靠 must_exclude 挡住。",
+      "price_tier_note": "一代是 2420 万、二代是 2600 万，二代贵一档。"
+    },
+    {
+      "code": "YX0102029",
+      "name": "索尼ZVE10二代",
+      "category": "机身",
+      "search_terms": [
+        "ZVE10 II",
+        "ZVE10M2",
+        "ZV-E10 II",
+        "ZVE10 二代",
+        "zve10二代"
+      ],
+      "must_match": [
+        "ZVE10",
+        "M2"
+      ],
+      "must_exclude": [
+        "ZVE10 一代",
+        "a6400",
+        "a6700"
+      ],
+      "extra_terms": [
+        "ZVE10II",
+        "ZVE10 2"
+      ],
+      "extra_match": [
+        "ZVE10II",
+        "ZVE10II"
+      ],
+      "variant_note": "关键是与一代区分：二代必带 II / M2 / 二代。卖家常只写「ZVE10 II」不带「M2」。",
+      "price_tier_note": "二代出厂配 16-50 套头，标题写「套机」要减镜头价值。"
+    },
+    {
+      "code": "YX0102020",
+      "name": "索尼A7S3",
+      "category": "机身",
+      "search_terms": [
+        "A7S3",
+        "A7S III",
+        "ILCE-7SM3",
+        "a7s3 单机身",
+        "索尼A7S3"
+      ],
+      "must_match": [
+        "A7S",
+        "M3"
+      ],
+      "must_exclude": [
+        "A7S2",
+        "A7S II",
+        "A7M3",
+        "A7R3",
+        "A7S4"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "ILCE7SM3"
+      ],
+      "variant_note": "A7S3 与 A7M3 价差一倍（视频机 vs 全能机），只差一个字母 S。",
+      "price_tier_note": "视频机看使用强度：长时间录像的机器传感器老化快。"
+    },
+    {
+      "code": "YX0301014",
+      "name": "索尼FX3",
+      "category": "机身",
+      "search_terms": [
+        "FX3",
+        "ILME-FX3",
+        "a7s3 电影机",
+        "索尼FX3",
+        "FX3 机身"
+      ],
+      "must_match": [
+        "FX3"
+      ],
+      "must_exclude": [
+        "FX30",
+        "FX6",
+        "FX9",
+        "FS5",
+        "FS7"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "ILMEFX3"
+      ],
+      "variant_note": "FX3 与 FX30 只差一个 0，但价差近一倍（全画幅 vs S35）。2024 年有小改款 FX3A，二手价基本持平，属经营判断。",
+      "price_tier_note": "FX3 是影视机，常带兔笼/提手配件，配件价值要单独算。"
+    },
+    {
+      "code": "YX0301015",
+      "name": "索尼FX30",
+      "category": "机身",
+      "search_terms": [
+        "FX30",
+        "ILME-FX30",
+        "索尼FX30",
+        "FX30 机身",
+        "fx30 电影机"
+      ],
+      "must_match": [
+        "FX30"
+      ],
+      "must_exclude": [
+        "FX3 机身",
+        "FX3单",
+        "FX6",
+        "FX9"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "ILMEFX30"
+      ],
+      "variant_note": "FX30 是 S35 画幅，价格比 FX3 低一半。注意排除词不能写「FX3」——FX30 本身包含 FX3。",
+      "price_tier_note": "有 FX30 与 FX30B 两个版本，B 版是带手柄套件。"
+    },
+    {
+      "code": "YX0102027",
+      "name": "索尼A6400单",
+      "category": "机身",
+      "search_terms": [
+        "A6400",
+        "ILCE-6400",
+        "a6400 单机身",
+        "索尼A6400",
+        "a6400 套机"
+      ],
+      "must_match": [
+        "A6400"
+      ],
+      "must_exclude": [
+        "A6100",
+        "A6300",
+        "A6500",
+        "A6600",
+        "A6700",
+        "A6000"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "ILCE6400"
+      ],
+      "variant_note": "A6xxx 系列型号密集，A6400 / A6500 / A6600 / A6700 价差逐级上升，必须锁死 6400。",
+      "price_tier_note": "「单」指单机身。带 16-50 套头的要减约 500-700 元。"
+    },
+    {
+      "code": "YX0101010",
+      "name": "佳能RP",
+      "category": "机身",
+      "search_terms": [
+        "佳能RP",
+        "EOS RP",
+        "Canon RP",
+        "rp 全画幅",
+        "佳能eosrp"
+      ],
+      "must_match": [
+        "RP"
+      ],
+      "must_exclude": [
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R10",
+        "R50",
+        "R100"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "EOSRP"
+      ],
+      "variant_note": "RP 是佳能最便宜的全画幅微单，与 R8 价差不大但性能差一档。注意「RP」两字母太短，容易命中标题里的其他缩写。",
+      "price_tier_note": "RP 是 2019 年老机，电池老化普遍，验机重点看电池健康。"
+    },
+    {
+      "code": "YX0101013",
+      "name": "佳能R50",
+      "category": "机身",
+      "search_terms": [
+        "佳能R50",
+        "EOS R50",
+        "Canon R50",
+        "r50 微单",
+        "佳能r50 套机"
+      ],
+      "must_match": [
+        "R50"
+      ],
+      "must_exclude": [
+        "R5 机身",
+        "R5单",
+        "R5 微单",
+        "R6",
+        "R7",
+        "R10",
+        "R100",
+        "R8"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "EOSR50"
+      ],
+      "variant_note": "⚠️ 子串陷阱：归一化后 R5 是 R50 的子串。所以必须排除词写成「R5 机身」「R5单」「R5 微单」这类能区分的形态，不能只写 R5（否则会把 R50 自己排除掉）。",
+      "price_tier_note": "R50 有黑白两色，白色二手略贵。带 18-45 套头要减约 400 元。"
+    },
+    {
+      "code": "YP0101002",
+      "name": "艾肯声卡4NANO五代",
+      "category": "音频",
+      "search_terms": [
+        "艾肯4nano",
+        "iCON 4nano",
+        "4nano 五代",
+        "艾肯声卡 4nano",
+        "4nano DYNA"
+      ],
+      "must_match": [
+        "4NANO"
+      ],
+      "must_exclude": [
+        "4NANO 一代",
+        "4NANO 二代",
+        "4NANO 三代",
+        "4NANO 四代",
+        "4NANO S",
+        "cube"
+      ],
+      "extra_terms": [
+        "4NANO DYNA",
+        "DYNA"
+      ],
+      "extra_match": [
+        "4NANODYNA"
+      ],
+      "variant_note": "⚠️ 代际无公开命名规则：一代 Cube 4nano → 二代 VST → 三代 ProDriveIII → 四代 Live → 五代 DYNA。「DYNA」是丝印小字，闲鱼标题几乎没人写。也有 4Nano S 属于另一款。最可靠的办法是让卖家拍机身丝印。",
+      "price_tier_note": "声卡是直播设备，看使用时长和接口磨损。"
+    },
+    {
+      "code": "YP0203003",
+      "name": "莱维特240PRO麦克风",
+      "category": "音频",
+      "search_terms": [
+        "莱维特240",
+        "LEWITT 240",
+        "240PRO",
+        "莱维特 240pro",
+        "levitt 240"
+      ],
+      "must_match": [
+        "240"
+      ],
+      "must_exclude": [
+        "240 假",
+        "240 高仿",
+        "440",
+        "640",
+        "249"
+      ],
+      "extra_terms": [
+        "240PRO"
+      ],
+      "extra_match": [
+        "240PRO"
+      ],
+      "variant_note": "LEWITT 有 240 / 240 PRO / 440 / 640 多个型号。240 与 240 PRO 是两个不同型号（PRO 版多指向性切换），要确认。",
+      "price_tier_note": "麦克风假货多，务必核对序列号与官方防伪。"
+    },
+    {
+      "code": "YX0207014",
+      "name": "腾龙28-75索尼口",
+      "category": "镜头",
+      "search_terms": [
+        "腾龙28-75",
+        "28-75 A036",
+        "腾龙 28-75 一代",
+        "tamron 2875",
+        "A036"
+      ],
+      "must_match": [
+        "28-75"
+      ],
+      "must_exclude": [
+        "A063",
+        "G2",
+        "VXD 二代",
+        "二代",
+        "尼康Z",
+        "Z卡口",
+        "适马",
+        "24-70",
+        "28-70"
+      ],
+      "extra_terms": [
+        "A036",
+        "腾龙A036"
+      ],
+      "extra_match": [
+        "A036"
+      ],
+      "variant_note": "一代型号是 A036（RXD 马达），只有索尼 E 口。注意排除词不能写 RXD——一代本身就用 RXD。",
+      "price_tier_note": "E 口一代存量多、价格低；务必确认不是尼康 Z 口（Z 口便宜且转接麻烦）。"
+    },
+    {
+      "code": "YX0207013",
+      "name": "腾龙28-75二代索尼口",
+      "category": "镜头",
+      "search_terms": [
+        "腾龙28-75 G2",
+        "28-75 A063",
+        "腾龙 28-75 二代",
+        "tamron 2875 g2",
+        "A063"
+      ],
+      "must_match": [
+        "28-75",
+        "G2"
+      ],
+      "must_exclude": [
+        "A036",
+        "一代",
+        "尼康Z",
+        "Z卡口",
+        "适马",
+        "24-70",
+        "28-70"
+      ],
+      "extra_terms": [
+        "A063",
+        "腾龙A063"
+      ],
+      "extra_match": [
+        "A063"
+      ],
+      "variant_note": "二代型号是 A063（VXD 马达），有索尼 E 口和尼康 Z 口两个版本，Z 口二手便宜一档。部分卖家只写 A063 不写 G2，靠 extra_match 补捞。",
+      "price_tier_note": "确认卡口：E 口才收。标题只写「28-75 F2.8」时几乎无法判断代际，必须问。"
+    },
+    {
+      "code": "YX0206005",
+      "name": "适马28-70F2.8索尼E口",
+      "category": "镜头",
+      "search_terms": [
+        "适马28-70",
+        "sigma 28-70",
+        "28-70 F2.8 DG DN",
+        "适马 2870",
+        "sigma 2870"
+      ],
+      "must_match": [
+        "28-70"
+      ],
+      "must_exclude": [
+        "24-70",
+        "18-50",
+        "腾龙",
+        "佳能RF",
+        "尼康Z",
+        "L口",
+        "松下"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "2870DGDN"
+      ],
+      "variant_note": "适马 28-70 DG DN 有 E 口和 L 口两个版本，L 口（松下/徕卡）不能用在索尼上。",
+      "price_tier_note": "这支是「轻量版 24-70」，二手流通快、价格稳定。"
+    },
+    {
+      "code": "YX0206036",
+      "name": "适马30F1.4索尼口",
+      "category": "镜头",
+      "search_terms": [
+        "适马30 1.4",
+        "sigma 30mm f1.4",
+        "30 F1.4 DC DN",
+        "适马 30f1.4",
+        "sigma 30 1.4"
+      ],
+      "must_match": [
+        "30"
+      ],
+      "must_exclude": [
+        "16 1.4",
+        "16mm",
+        "56 1.4",
+        "56mm",
+        "35 1.4",
+        "35mm",
+        "佳能EF",
+        "富士",
+        "M43",
+        "尼康Z"
+      ],
+      "extra_terms": [],
+      "extra_match": [
+        "30MMF14"
+      ],
+      "variant_note": "适马 F1.4 DC DN 系列有 16/30/56 三支，价差大。靠「30」+ 排除 16/56/35 锁定。标题只写「适马 1.4 索尼口」时要问清焦距。",
+      "price_tier_note": "APS-C 镜头，配 A6400/A6600 常用。"
+    },
+    {
+      "code": "YX0202063",
+      "name": "索尼16-70F4",
+      "category": "镜头",
+      "search_terms": [
+        "索尼16-70",
+        "SEL1670Z",
+        "16-70 F4 ZA",
+        "索尼 1670",
+        "E16-70"
+      ],
+      "must_match": [
+        "16-70"
+      ],
+      "must_exclude": [
+        "16-35",
+        "16-50",
+        "24-70",
+        "18-105",
+        "18-135",
+        "FE"
+      ],
+      "extra_terms": [
+        "SEL1670Z"
+      ],
+      "extra_match": [
+        "SEL1670Z"
+      ],
+      "variant_note": "这是 E 卡口 APS-C 的蔡司镜头（SEL1670Z），不是全画幅 FE 镜头。",
+      "price_tier_note": "ZA 蔡司标，成色好能卖上价；镜片划痕对这支影响大。"
+    },
+    {
+      "code": "YX0202008",
+      "name": "索尼24-70F4",
+      "category": "镜头",
+      "search_terms": [
+        "索尼24-70 F4",
+        "SEL2470Z",
+        "24-70 F4 ZA",
+        "索尼 2470 f4",
+        "FE 24-70 F4"
+      ],
+      "must_match": [
+        "24-70",
+        "F4"
+      ],
+      "must_exclude": [
+        "F2.8",
+        "GM",
+        "24-105",
+        "28-70",
+        "16-35"
+      ],
+      "extra_terms": [
+        "SEL2470Z"
+      ],
+      "extra_match": [
+        "SEL2470Z"
+      ],
+      "variant_note": "与 24-70 F2.8 GM 是完全不同的两支镜头，价差 4 倍以上。必须锁死 F4。",
+      "price_tier_note": "F4 版是入门全画幅变焦，二手价低，注意别按 GM 价收。"
+    },
+    {
+      "code": "YX0202010",
+      "name": "索尼24-70F2.8 一代",
+      "category": "镜头",
+      "search_terms": [
+        "24-70GM",
+        "24-70 GM 一代",
+        "SEL2470GM",
+        "2470GM1",
+        "索尼 24-70 2.8"
+      ],
+      "must_match": [
+        "24-70",
+        "F2.8"
+      ],
+      "must_exclude": [
+        "GM2",
+        "GMII",
+        "GM II",
+        "SEL2470GM2",
+        "2470GM2",
+        "二代",
+        "24-105",
+        "24-70 F4",
+        "SEL2470Z"
+      ],
+      "extra_terms": [
+        "SEL2470GM",
+        "2470GM"
+      ],
+      "extra_match": [
+        "SEL2470GM"
+      ],
+      "variant_note": "⚠️ 最大的价差陷阱。一代官方型号 SEL2470GM 恰好是二代 SEL2470GM2 的子串。必须先把 GM2/GMII/二代 全部归一化并排除，否则会把二代当一代收（亏 4000+）。",
+      "price_tier_note": "一代比二代便宜约 40%。"
+    },
+    {
+      "code": "YX0202011",
+      "name": "索尼24-70F2.8 二代",
+      "category": "镜头",
+      "search_terms": [
+        "24-70GM2",
+        "24-70 GM II",
+        "SEL2470GM2",
+        "2470GM2",
+        "索尼 24-70 2.8 二代"
+      ],
+      "must_match": [
+        "24-70",
+        "GM2"
+      ],
+      "must_exclude": [
+        "GM1",
+        "SEL2470GM 一代",
+        "24-105",
+        "24-70 F4",
+        "SEL2470Z",
+        "GM 一代"
+      ],
+      "extra_terms": [
+        "SEL2470GM2",
+        "2470GM2",
+        "24-70GMII"
+      ],
+      "extra_match": [
+        "SEL2470GM2",
+        "24-70GMII"
+      ],
+      "variant_note": "二代写法至少 6 种：GM2 / GM II / GMII / 2470GM2 / SEL2470GM2 / 24-70 2.8 二代。必须先归一化成 GM2 才能安全匹配。",
+      "price_tier_note": "全表最贵的镜头之一，二手 1.1-1.5 万。验货重点：镜片、对焦马达异响。"
+    },
+    {
+      "code": "YX0202007",
+      "name": "索尼16-35F2.8 二代",
+      "category": "镜头",
+      "search_terms": [
+        "16-35GM2",
+        "16-35 GM II",
+        "SEL1635GM2",
+        "1635GM2",
+        "索尼 16-35 2.8 二代"
+      ],
+      "must_match": [
+        "16-35",
+        "GM2"
+      ],
+      "must_exclude": [
+        "GM1",
+        "F4",
+        "SEL1635Z",
+        "16-35 PZ",
+        "16-50",
+        "16-70",
+        "24-70"
+      ],
+      "extra_terms": [
+        "SEL1635GM2",
+        "1635GM2"
+      ],
+      "extra_match": [
+        "SEL1635GM2"
+      ],
+      "variant_note": "16-35 有三个世代：F4 ZA（SEL1635Z）、F2.8 GM 一代、F2.8 GM 二代。一代型号 SEL1635GM 是二代 SEL1635GM2 的子串，同样的子串陷阱。",
+      "price_tier_note": "二代是 2022 年发布，二手价接近新机八折。"
+    },
+    {
+      "code": "DG0105003",
+      "name": "捷宝MARS200BI",
+      "category": "灯光",
+      "search_terms": [
+        "捷宝MARS200BI",
+        "MARS 200BI",
+        "捷宝 200bi",
+        "jubao mars200",
+        "捷宝补光灯"
+      ],
+      "must_match": [
+        "MARS200"
+      ],
+      "must_exclude": [
+        "MARS 300",
+        "MARS 400",
+        "MARS200D",
+        "200 不含BI"
+      ],
+      "extra_terms": [
+        "MARS200BI"
+      ],
+      "extra_match": [
+        "MARS200BI"
+      ],
+      "variant_note": "捷宝 MARS 系列有 200D（单色温）和 200BI（双色温）两个版本，BI 版贵、可调色温。必须确认是 BI 版。",
+      "price_tier_note": "灯具体积大、运费高，优先同城。灯珠寿命和散热风扇噪音要验。"
+    },
+    {
+      "code": "FZ0102002",
+      "name": "美乐威4K PRO+USB3.0",
+      "category": "采集/图传",
+      "search_terms": [
+        "美乐威4K PRO",
+        "Magewell 4K Pro",
+        "美乐威 USB Capture 4K",
+        "magewell 4k pro",
+        "32150"
+      ],
+      "must_match": [
+        "4K",
+        "PRO"
+      ],
+      "must_exclude": [
+        "PLUS",
+        "4K PLUS",
+        "HDMI 4K Plus",
+        "32090",
+        "SDI"
+      ],
+      "extra_terms": [
+        "32150"
+      ],
+      "extra_match": [
+        "32150"
+      ],
+      "variant_note": "⚠️ PRO 与 PLUS 只差一个字母，型号靠 P/N 区分：32150 是 USB 3.0 Type-C 的 PRO 版，32090 是双头 Type-B 的 PLUS 版。注意 PRO 又是 ProRes 的前缀，别拿 PRO 做排除词。",
+      "price_tier_note": "采集卡看接口磨损和驱动兼容性。"
+    },
+    {
+      "code": "FZ0102001",
+      "name": "美乐威4K PLUS+双头3.0",
+      "category": "采集/图传",
+      "search_terms": [
+        "美乐威4K PLUS",
+        "Magewell 4K Plus",
+        "美乐威 双头",
+        "magewell 4k plus",
+        "32090"
+      ],
+      "must_match": [
+        "4K",
+        "PLUS"
+      ],
+      "must_exclude": [
+        "PRO",
+        "32150",
+        "SDI",
+        "HDMI 4K Pro"
+      ],
+      "extra_terms": [
+        "32090"
+      ],
+      "extra_match": [
+        "32090"
+      ],
+      "variant_note": "PLUS 版是双头 Type-B 接口（32090），与 PRO 的 Type-C（32150）不同。",
+      "price_tier_note": "双头线材是耗材，检查是否原装。"
+    },
+    {
+      "code": "DJI04001",
+      "name": "大疆POCKET3",
+      "category": "运动相机",
+      "search_terms": [
+        "大疆POCKET3",
+        "DJI Pocket 3",
+        "osmo pocket3",
+        "pocket3 全能套装",
+        "大疆口袋3"
+      ],
+      "must_match": [
+        "POCKET3"
+      ],
+      "must_exclude": [
+        "POCKET2",
+        "POCKET4",
+        "POCKET 一代",
+        "action"
+      ],
+      "extra_terms": [
+        "OSMOPOCKET3"
+      ],
+      "extra_match": [
+        "OSMOPOCKET3"
+      ],
+      "variant_note": "Pocket 3 有标准版和全能套装（带 DJI Mic 2 麦克风），价差约 800。标题写「全能套装」要按套装算。",
+      "price_tier_note": "云台是易损件，重点验云台是否有异响、是否卡顿。"
+    },
+    {
+      "code": "BM2604",
+      "name": "大疆POCKET4标准版",
+      "category": "运动相机",
+      "search_terms": [
+        "大疆POCKET4",
+        "DJI Pocket 4",
+        "osmo pocket4",
+        "pocket4 标准版",
+        "大疆口袋4"
+      ],
+      "must_match": [
+        "POCKET4"
+      ],
+      "must_exclude": [
+        "POCKET3",
+        "POCKET2",
+        "action",
+        "全能套装"
+      ],
+      "extra_terms": [
+        "OSMOPOCKET4"
+      ],
+      "extra_match": [
+        "OSMOPOCKET4"
+      ],
+      "variant_note": "⚠️ 需人工确认：Pocket 4 是 2026-04 发布的新机，二手存量极少。你的编码 BM2604 与其他 26 个（YX/YP/DG/FZ/DJI）编码体系完全不同，疑似临时编码或型号未定，建议人工核实。",
+      "price_tier_note": "新机上市不久，二手价接近原价（标准版 2999）。警惕高价收机。"
+    }
+  ]
+}
