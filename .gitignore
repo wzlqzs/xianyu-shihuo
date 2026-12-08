@@ -52,3 +52,31 @@ desktop.ini
 .idea/
 .vscode/
 *.swp
+
+# ── 上游原始文件（开发时不使用，不进仓库）──
+# 这些是 ai-goofish-monitor 原项目的东西：Docker 部署、原版文档、
+# 开发脚本、README 截图等。本项目已改成 Windows 一键启动方式，
+# 不再需要它们；保留在本机不影响任何功能。
+app/.dockerignore
+app/.github/
+app/docs/
+app/scripts/
+app/Dockerfile*
+app/docker-compose*.yaml
+app/start.sh
+app/run_live_smoke.sh
+app/uv.lock
+app/requirements.txt
+app/AGENTS.md
+app/CLAUDE.md
+app/README-LOCAL.md
+app/README.md
+app/README_EN.md
+app/desktop_launcher.py
+app/chrome-extension/
+app/xianyu-login-state-privacy.html
+app/static/
+
+# ── 开发用中间产物 ──
+app/_dump_tasks.json
+app/tmp*/
