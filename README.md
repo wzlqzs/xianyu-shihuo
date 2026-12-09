@@ -213,7 +213,3 @@ Python 3.12 · FastAPI · Playwright（CDP 模式）· SQLite · APScheduler · 
 详见 [`app/DISCLAIMER.md`](app/DISCLAIMER.md)。
 
 ---
-
-## License
-
-[MIT](LICENSE)
